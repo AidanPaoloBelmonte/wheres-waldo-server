@@ -8,17 +8,24 @@ datasource db {
 }
 
 model Image {
-  id    Int     @id @default(autoincrement())
-  name  String  @unique
+  id    Int    @id @default(autoincrement())
+  name  String @unique
   url   String
-  marks Marks[]
+  marks Mark[]
 }
 
-model Marks {
-  id        Int    @id @default(autoincrement())
-  character String
-  positionX Float
-  positionY Float
-  image     Image  @relation(fields: [imageID], references: [id])
-  imageID   Int
+model Mark {
+  id          Int       @id @default(autoincrement())
+  character   Character @relation(fields: [characterID], references: [id])
+  characterID Int
+  positionX   Float
+  positionY   Float
+  image       Image     @relation(fields: [imageID], references: [id])
+  imageID     Int
+}
+
+model Character {
+  id    Int    @id @default(autoincrement())
+  name  String
+  marks Mark[]
 }
