@@ -1,0 +1,24 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Image {
+  id    Int     @id @default(autoincrement())
+  name  String  @unique
+  url   String
+  marks Marks[]
+}
+
+model Marks {
+  id        Int    @id @default(autoincrement())
+  character String
+  positionX Float
+  positionY Float
+  image     Image  @relation(fields: [imageID], references: [id])
+  imageID   Int
+}
