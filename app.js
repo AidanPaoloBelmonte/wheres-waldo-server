@@ -1,7 +1,11 @@
 import express from "express";
+import session from "express-session";
+import { PrismaSessionStore } from "@quixo3/prisma-session-store";
 import cookieParser from "cookie-parser";
 import cors from "cors";
 import dotenv from "dotenv";
+
+import { prisma } from "./lib/prisma.js";
 
 import indexRouter from "./routers/indexRouter.js";
 
@@ -15,6 +19,20 @@ app.use(express.urlencoded({ extended: true }));
 
 // Parse Cookies for easy access by subroutes
 app.use(cookieParser());
+
+// Initialize Sessions
+app.use(
+  session({
+    secret: process.env.SESSION_SECRET,
+    resave: true,
+    saveUninitialized: true,
+    store: new PrismaSessionStore(prisma, {
+      checkPeriod: 2 * 60 * 1000,
+      dbRecordIdIsSessionId: true,
+      dbRecordIdFunction: undefined,
+    }),
+  }),
+);
 
 // Handle Routes
 const origins = process.env.ORIGINS.split(",");
