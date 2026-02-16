@@ -1,9 +1,11 @@
+import { v2 as Cloudinary } from "cloudinary";
+
 import query from "../model/query.js";
 
 async function get(req, res) {
-  const image = { id: 420 };
+  const image = query.getImage(req?.id);
   if (!image)
-    res.status(500).json({ message: "Could not fetch requested image." });
+    res.status(500).json({ message: "Requested image does not exist." });
 
   res.cookie("imageID", image.id, {
     maxAge: process.env?.TOKEN_DURATION | (7 * 24 * 60 * 60 * 1000),

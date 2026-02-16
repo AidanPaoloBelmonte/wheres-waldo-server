@@ -8,10 +8,11 @@ datasource db {
 }
 
 model Image {
-  id    Int    @id @default(autoincrement())
-  name  String @unique
-  url   String
-  marks Mark[]
+  id         Int         @id @default(autoincrement())
+  name       String      @unique
+  url        String
+  characters Character[]
+  marks      Mark[]
 }
 
 model Mark {
@@ -25,7 +26,9 @@ model Mark {
 }
 
 model Character {
-  id    Int    @id @default(autoincrement())
-  name  String
-  marks Mark[]
+  id      Int    @id @default(autoincrement())
+  name    String
+  marks   Mark[]
+  image   Image? @relation(fields: [imageId], references: [id])
+  imageId Int?
 }

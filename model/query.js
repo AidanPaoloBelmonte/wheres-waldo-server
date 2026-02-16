@@ -1,5 +1,15 @@
 import { prisma } from "../lib/prisma.js";
 
+async function getImage(id) {
+  const image = prisma.image.findFirstOrThrow({
+    where: {
+      id: id,
+    },
+  });
+
+  return image;
+}
+
 async function checkAnswer(imageID, characterID, x, y) {
   const answer = prisma.mark.findFirstOrThrow({
     where: {
@@ -33,5 +43,6 @@ async function checkAnswer(imageID, characterID, x, y) {
 }
 
 export default {
+  getImage,
   checkAnswer,
 };
