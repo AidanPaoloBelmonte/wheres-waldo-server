@@ -5,6 +5,13 @@ async function getImage(id) {
     where: {
       id: id,
     },
+    include: {
+      characters: {
+        omit: {
+          imageId: true,
+        },
+      },
+    },
   });
 
   return image;

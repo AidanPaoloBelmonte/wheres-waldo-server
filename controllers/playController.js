@@ -9,10 +9,17 @@ async function get(req, res) {
 
   if (req?.session) {
     req.session.imageID = image.id;
+    req.session.characters = image.characters;
     req.session.progress = 0;
   }
 
   res.status(200).json({ image });
+}
+
+async function put(req, res) {
+  req.session.startTime = performance.now();
+
+  res.status(200).json({ message: "OK" });
 }
 
 async function post(req, res) {
@@ -40,6 +47,7 @@ async function validate(req, res, next) {
 
 export default {
   get,
+  put,
   post,
   validate,
 };
