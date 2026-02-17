@@ -25,9 +25,6 @@ async function checkAnswer(imageID, characterID, x, y) {
         imageID: parseInt(imageID),
         characterID: parseInt(characterID),
       },
-      include: {
-        character: true,
-      },
     });
   } catch (e) {
     if (e.code == "P2025") return false;

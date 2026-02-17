@@ -1,5 +1,3 @@
-import { v2 as Cloudinary } from "cloudinary";
-
 import query from "../model/query.js";
 
 async function get(req, res) {
@@ -9,8 +7,8 @@ async function get(req, res) {
 
   if (req?.session) {
     req.session.imageID = image.id;
-    req.session.characters = image.characters;
-    req.session.progress = 0;
+    req.session.characters = image.characters.map((chara) => chara.id);
+    req.session.progress = null;
   }
 
   res.status(200).json({ image });
@@ -18,18 +16,34 @@ async function get(req, res) {
 
 async function put(req, res) {
   req.session.startTime = performance.now();
+  req.session.progress = [];
 
   res.status(200).json({ message: "OK" });
 }
 
 async function post(req, res) {
+  console.log(req.session);
   const { imageID = -1 } = req?.session;
   const { index = -1, x = 0, y = 0 } = req.body;
 
   try {
     const result = await query.checkAnswer(imageID, index, x, y);
 
-    res.status(200).json({ result });
+    if (result) {
+      const id = result?.characterID;
+
+      const isAlreadyTracked = req.session.progress.includes(id);
+      if (!isAlreadyTracked) {
+        const isValid = req.session.characters.includes(id);
+        if (isValid) {
+          req.session.progress.push(id);
+        }
+      }
+    }
+
+    res.status(200).json({
+      progress: req.session.progress,
+    });
   } catch (e) {
     console.error(e);
     res.status(500).json({ message: "Failed to check answer." });
