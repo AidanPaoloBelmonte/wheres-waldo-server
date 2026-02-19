@@ -36,12 +36,15 @@ async function checkAnswer(imageID, characterID, x, y) {
     return false;
   }
 
-  const distance = Math.sqrt(
-    Math.pow(answer.positionX - parseFloat(x), 2),
-    Math.pow(answer.positionY - parseFloat(y), 2),
-  );
+  // Check if within acceptable distance
+  if (Math.abs(answer.positionX - parseFloat(x)) > answer.rangeX) {
+    return false;
+  }
 
-  if (Math.abs(distance) >= 0.05) return false;
+  if (Math.abs(answer.positionY - parseFloat(y)) > answer.rangeY) {
+    return false;
+  }
+
   return answer;
 }
 

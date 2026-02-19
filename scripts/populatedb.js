@@ -15,19 +15,6 @@ async function createCharacters() {
 }
 
 async function createImage() {
-  // await prisma.image.create({
-  //   data: {
-  //     name: "test",
-  //     url: "www.example.org",
-  //     characters: {
-  //       connect: [{ id: 1 }, { id: 5 }],
-  //     },
-  //   },
-  //   include: {
-  //     characters: true,
-  //   },
-  // });
-
   console.log("Creating Image Entry...");
   const data = {
     name: "Pop Top Mountains",
@@ -42,21 +29,29 @@ async function createImage() {
             characterID: 1,
             positionX: 0.86,
             positionY: 0.74,
+            rangeX: 0.022,
+            rangeY: 0.034,
           },
           {
             characterID: 3,
             positionX: 0.49,
-            positionY: 0.43,
+            positionY: 0.42,
+            rangeX: 0.009,
+            rangeY: 0.019,
           },
           {
             characterID: 4,
             positionX: 0.07,
             positionY: 0.76,
+            rangeX: 0.01,
+            rangeY: 0.019,
           },
           {
             characterID: 5,
             positionX: 0.32,
             positionY: 0.64,
+            rangeX: 0.01,
+            rangeY: 0.015,
           },
         ],
       },

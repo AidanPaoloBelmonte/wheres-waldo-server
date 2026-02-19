@@ -22,7 +22,6 @@ async function put(req, res) {
 }
 
 async function post(req, res) {
-  console.log(req.session);
   const { imageID = -1 } = req?.session;
   const { index = -1, x = 0, y = 0 } = req.body;
 

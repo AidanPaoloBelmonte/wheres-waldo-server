@@ -28,6 +28,8 @@ model Mark {
   characterID Int
   positionX   Float
   positionY   Float
+  rangeX      Float
+  rangeY      Float
   image       Image     @relation(fields: [imageID], references: [id])
   imageID     Int
 }
