@@ -15,10 +15,10 @@ async function get(req, res) {
 }
 
 async function put(req, res) {
-  req.session.startTime = performance.now();
+  req.session.startTime = Date.now();
   req.session.progress = [];
 
-  res.status(200).json({ message: "OK" });
+  res.status(200).json({ start: req.session?.startTime });
 }
 
 async function post(req, res) {
