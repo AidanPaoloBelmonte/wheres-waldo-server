@@ -55,18 +55,8 @@ async function post(req, res) {
   }
 }
 
-async function validate(req, res, next) {
-  if (req?.session?.imageID) next();
-  else {
-    return res.status(401).json({
-      message: "Must be in a valid session to access this route",
-    });
-  }
-}
-
 export default {
   get,
   put,
   post,
-  validate,
 };

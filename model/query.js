@@ -48,7 +48,23 @@ async function checkAnswer(imageID, characterID, x, y) {
   return answer;
 }
 
+async function getScores() {
+  return prisma.score.findMany();
+}
+
+async function registerScore(name, time, imageID) {
+  await prisma.score.create({
+    data: {
+      name,
+      time,
+      imageID: parseInt(imageID),
+    },
+  });
+}
+
 export default {
   getImage,
   checkAnswer,
+  getScores,
+  registerScore,
 };

@@ -13,6 +13,7 @@ model Image {
   url        String
   characters Character[]
   marks      Mark[]
+  scores     Score[]
 }
 
 model Session {
@@ -40,4 +41,12 @@ model Character {
   marks   Mark[]
   image   Image? @relation(fields: [imageId], references: [id])
   imageId Int?
+}
+
+model Score {
+  id      Int    @id @default(autoincrement())
+  name    String
+  time    Int
+  image   Image  @relation(fields: [imageID], references: [id])
+  imageID Int
 }
