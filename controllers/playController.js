@@ -16,6 +16,7 @@ async function get(req, res) {
 
 async function put(req, res) {
   req.session.startTime = Date.now();
+  req.session.finalTime = null;
   req.session.progress = [];
 
   res.status(200).json({ start: req.session?.startTime });
@@ -36,12 +37,17 @@ async function post(req, res) {
         const isValid = req.session.characters.includes(id);
         if (isValid) {
           req.session.progress.push(id);
+
+          if (req.session.progress.length == req.session.characters.length) {
+            req.session.finalTime = (Date.now() - req.session.startTime) / 1000;
+          }
         }
       }
     }
 
     res.status(200).json({
       progress: req.session.progress,
+      finalTime: req.session?.finalTime,
     });
   } catch (e) {
     console.error(e);
