@@ -49,7 +49,11 @@ async function checkAnswer(imageID, characterID, x, y) {
 }
 
 async function getScores() {
-  return prisma.score.findMany();
+  return prisma.score.findMany({
+    orderBy: {
+      time: "asc",
+    },
+  });
 }
 
 async function registerScore(name, time, imageID) {
